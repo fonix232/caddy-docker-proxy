@@ -17,6 +17,8 @@ func (g *CaddyfileGenerator) getServiceCaddyfile(service *swarm.Service, logger 
 
 	return labelsToCaddyfile(caddyLabels, service, func() ([]string, error) {
 		return g.getServiceProxyTargets(service, logger, true)
+	}, func() ([]string, error) {
+		return []string{service.Spec.Name}, nil
 	})
 }
 
